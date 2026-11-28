@@ -9,6 +9,14 @@ var indexRouter = require('./routes/index');
 
 var app = express();
 
+app.get('/livez', function (req, res) {
+  res.status(200).send('ok');
+});
+
+app.get('/readyz', function (req, res) {
+  res.status(200).send('ok');
+});
+
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'jade');
