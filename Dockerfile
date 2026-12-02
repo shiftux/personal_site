@@ -2,7 +2,7 @@
 # docker build -t shiftux/personal-website:v1.0.1 .
 # run it with
 # docker run --rm -p 49160:3000 -d shiftux/personal-website
-FROM node:26
+FROM node:26.14.0
 
 # Create app directory
 WORKDIR /usr/src/app
