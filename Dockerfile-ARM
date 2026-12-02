@@ -1,11 +1,17 @@
-# ARM64 variant of the personal website image.
-FROM --platform=linux/arm64 node:26.14.0
+# Build for ARM64 with: docker build --platform=linux/arm64 -f Dockerfile-ARM -t shiftux/personal-website:arm64 .
+# Install dependencies on the builder's native architecture to avoid requiring QEMU.
+FROM --platform=$BUILDPLATFORM node:26.14.0 AS dependencies
 
 WORKDIR /usr/src/app
 
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
+FROM node:26.14.0
+
+WORKDIR /usr/src/app
+
+COPY --from=dependencies /usr/src/app/node_modules ./node_modules
 COPY . .
 
 EXPOSE 3000

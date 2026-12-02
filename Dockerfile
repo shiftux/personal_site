@@ -14,7 +14,7 @@ COPY package*.json ./
 # this was set originally, i am trying the prod command from the comment below
 # RUN npm install
 # If you are building your code for production
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # Bundle app source
 COPY . .
